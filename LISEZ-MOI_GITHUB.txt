@@ -1,0 +1,27 @@
+VERBUM — VERSION COMPLETE AVEC NOUVELLE ICÔNE
+
+Ce ZIP contient le projet web VERBUM complet (version de base v0.2 personnalisation) avec la nouvelle icône colombe, croix et Bible intégrée.
+
+CONTENU
+- index.html : application et écran de personnalisation
+- styles.css : design
+- app.js : logique de l’application
+- books.json : données des livres bibliques
+- manifest.json : configuration PWA et icônes Android/navigateurs
+- sw.js : cache hors ligne mis à jour
+- icon.svg : ancienne icône vectorielle conservée comme solution de repli
+- icon-180.png : icône iPhone/iOS
+- icon-192.png et icon-512.png : icônes PWA
+
+MISE À JOUR DE GITHUB
+1. Décompressez ce ZIP sur votre ordinateur.
+2. Ouvrez le dossier obtenu : les fichiers du site sont directement à sa racine.
+3. Dans GitHub, ouvrez le dépôt kkangoura-droid/verbum-app.
+4. Téléversez/remplacez tous les fichiers de ce ZIP à la racine du dépôt (ne téléversez pas le ZIP lui-même).
+5. Validez avec Commit changes et attendez quelques minutes la mise à jour de GitHub Pages.
+6. Sur iPhone, supprimez l’ancien raccourci VERBUM, ouvrez https://kkangoura-droid.github.io/verbum-app/ dans Safari, puis Partager > Sur l’écran d’accueil.
+
+IMPORTANT
+- Ne supprimez pas le dépôt GitHub. Remplacez simplement les fichiers existants par ceux du ZIP et ajoutez les trois PNG.
+- Gardez tous les fichiers ensemble à la racine du dépôt pour que les chemins relatifs fonctionnent sur GitHub Pages.
+- Cette version reprend la base v0.2 personnalisation disponible dans le projet ; elle ne prétend pas ajouter des fonctions qui ne sont pas présentes dans cette base.
