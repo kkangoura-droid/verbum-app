@@ -1,0 +1,377 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F5F0E9">
+  <meta name="description" content="VERBUM — La Parole de Dieu, chaque jour.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>VERBUM</title>
+</head>
+
+<body>
+<div class="app-shell">
+
+  <header class="topbar">
+    <a class="brand" href="#" data-tab="home">
+      <span class="brand-mark">✦</span>
+      <span>VERBUM<small id="brandSubtitle">LA PAROLE DE DIEU</small></span>
+    </a>
+
+    <div class="top-actions">
+      <button id="langToggle" class="lang-toggle">FR</button>
+      <button id="installBtn" class="icon-btn" hidden aria-label="Installer">⇩</button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section id="home" class="screen active">
+      <p class="eyebrow" id="todayLabel">VOTRE RENDEZ-VOUS SPIRITUEL</p>
+
+      <h1>Un instant<br><em>avec la Parole.</em></h1>
+
+      <article class="daily-card">
+        <div class="card-top">
+          <span id="dailyLabel">✦ VERSET DU JOUR</span>
+          <span class="gold-dot"></span>
+        </div>
+
+        <p id="dailyText" class="daily-text">Chargement du verset…</p>
+
+        <div class="daily-bottom">
+          <span id="dailyRef">—</span>
+          <button id="dailyFav" class="round-btn" aria-label="Ajouter aux favoris">♡</button>
+        </div>
+      </article>
+
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" id="todayFor">POUR AUJOURD'HUI</p>
+          <h2 id="momentTitle">Prendre un moment</h2>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick-card" data-tab="bible">
+          <span>⌘</span>
+          <b id="quickBible">Lire la Bible</b>
+          <small id="quickBibleHint">Les 66 livres</small>
+        </button>
+
+        <button class="quick-card" data-tab="themes">
+          <span>✧</span>
+          <b id="quickThemes">Par thème</b>
+          <small id="quickThemesHint">Un mot, une lumière</small>
+        </button>
+
+        <button class="quick-card" data-tab="prayer">
+          <span>☼</span>
+          <b id="quickPrayer">Mes prières</b>
+          <small id="quickPrayerHint">Un espace personnel</small>
+        </button>
+
+        <button class="quick-card" data-tab="favorites">
+          <span>♡</span>
+          <b id="quickFavorites">Mes favoris</b>
+          <small id="quickFavoritesHint">À garder près du cœur</small>
+        </button>
+      </div>
+
+      <div class="offline-banner">
+        <span class="status-dot"></span>
+        <div>
+          <b id="offlineTitle">Votre espace, même hors ligne</b>
+          <small id="offlineInfo">Les chapitres consultés sont conservés sur cet appareil.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="bible" class="screen">
+      <p class="eyebrow" id="bibleEyebrow">LA SAINTE BIBLE</p>
+      <h1 id="bibleTitle">Lire la <em>Bible.</em></h1>
+
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input id="bookSearch" placeholder="Rechercher un livre…" autocomplete="off">
+      </div>
+
+      <div class="testament-tabs">
+        <button class="selected" data-testament="old" id="oldTestament">Ancien Testament</button>
+        <button data-testament="new" id="newTestament">Nouveau Testament</button>
+      </div>
+
+      <div id="bookList" class="book-list"></div>
+
+      <div id="reader" class="reader" hidden>
+        <button id="backBooks" class="back-link">← Tous les livres</button>
+
+        <div class="reader-head">
+          <div>
+            <p class="eyebrow" id="readerTestament">ANCIEN TESTAMENT</p>
+            <h2 id="readerTitle">Genèse</h2>
+          </div>
+
+          <div class="chapter-controls">
+            <button id="prevChapter">‹</button>
+            <span id="chapterNum">1</span>
+            <button id="nextChapter">›</button>
+          </div>
+        </div>
+
+        <div id="verseList" class="verse-list">
+          <p class="muted">Chargement…</p>
+        </div>
+
+        <p class="source-note" id="bibleSource">Louis Segond 1910 · Domaine public</p>
+      </div>
+    </section>
+
+    <section id="themes" class="screen">
+      <p class="eyebrow" id="themesEyebrow">TROUVER DES PAROLES QUI RÉSONNENT</p>
+      <h1 id="themesTitle">La foi dans<br><em>chaque saison.</em></h1>
+
+      <div class="theme-grid" id="themeGrid"></div>
+      <div id="themeResults" class="theme-results" hidden></div>
+    </section>
+
+    <section id="favorites" class="screen">
+      <p class="eyebrow" id="favoritesEyebrow">VOS PASSAGES PRÉFÉRÉS</p>
+      <h1 id="favoritesTitle">À garder <em>près du cœur.</em></h1>
+
+      <div id="favoritesList" class="saved-list">
+        <p class="muted">Vos versets enregistrés apparaîtront ici.</p>
+      </div>
+    </section>
+
+    <section id="prayer" class="screen">
+      <p class="eyebrow" id="prayerEyebrow">UN ESPACE PERSONNEL</p>
+      <h1 id="prayerTitle">Déposer ses <em>prières.</em></h1>
+
+      <p class="intro" id="prayerIntro">
+        Prenez un instant de calme. Écrivez librement vos pensées,
+        vos intentions ou vos remerciements. Ces notes restent sur votre appareil.
+      </p>
+
+      <div class="prayer-form">
+        <label for="prayerInput" id="prayerLabel">Ma prière ou ma réflexion</label>
+        <textarea id="prayerInput" rows="5" placeholder="Seigneur, aujourd'hui…"></textarea>
+        <button id="savePrayer" class="primary-btn">Enregistrer ma note</button>
+      </div>
+
+      <div class="section-head">
+        <h2 id="journalTitle">Mon carnet</h2>
+        <span class="eyebrow" id="privateLabel">PRIVÉ</span>
+      </div>
+
+      <div id="prayerList" class="saved-list"></div>
+
+      <div class="meditation-card">
+        <span class="eyebrow" id="meditationEyebrow">PETIT TEMPS DE PAIX</span>
+        <h2 id="meditationTitle">Respirer, lire, méditer.</h2>
+
+        <p id="meditationText">
+          Installez-vous confortablement. Lisez lentement un passage,
+          gardez une phrase qui vous parle, puis prenez quelques instants de silence.
+        </p>
+
+        <p class="meditation-verse" id="meditationVerse">
+          « Arrêtez, et sachez que je suis Dieu. »
+        </p>
+
+        <small id="meditationReference">Psaume 46:11 · Louis Segond 1910</small>
+      </div>
+    </section>
+
+    <section id="settings" class="screen">
+      <p class="eyebrow" id="settingsEyebrow">VOTRE APPLICATION</p>
+      <h1 id="settingsTitle">Paramètres <em>VERBUM.</em></h1>
+
+      <div class="setting-row">
+        <div>
+          <b id="languageSetting">Langue de l’application</b>
+          <small id="languageHint">Choisissez français ou anglais.</small>
+        </div>
+
+        <select id="languageSelect" class="language-select">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <b id="bibleTextLabel">Texte biblique</b>
+          <small id="translationLabel">Louis Segond 1910 — domaine public</small>
+        </div>
+        <span class="pill" id="translationPill">Français</span>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <b id="offlineSetting">Fonctionnement hors connexion</b>
+          <small id="cacheStatus">Les chapitres se mettent en cache à la lecture.</small>
+        </div>
+        <span class="pill" id="offlinePill">Activé</span>
+      </div>
+
+      <div class="download-card">
+        <h2 id="downloadTitle">Télécharger la Bible complète</h2>
+
+        <p id="downloadText">
+          Enregistrez les 1 189 chapitres sur cet appareil pour pouvoir
+          les lire sans connexion.
+        </p>
+
+        <div class="progress-track">
+          <div id="downloadProgress"></div>
+        </div>
+
+        <small id="downloadStatus">Aucun téléchargement en cours.</small>
+
+        <button id="downloadBible" class="primary-btn">
+          Télécharger pour hors ligne
+        </button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <b id="dataTitle">Vos données</b>
+          <small id="dataHint">Favoris et prières stockés localement.</small>
+        </div>
+        <button id="clearData" class="text-btn">Effacer</button>
+      </div>
+
+      <div class="profile-card">
+        <p class="eyebrow">VOTRE CHEMINEMENT</p>
+        <h2>Mon profil spirituel</h2>
+        <p id="profileSummary">Personnalisez votre expérience VERBUM.</p>
+        <button id="editProfile" class="secondary-btn" type="button">Modifier mes réponses</button>
+      </div>
+
+      <div class="reminder-settings">
+        <p class="eyebrow">MES RENDEZ-VOUS</p>
+        <h2>Mes rappels</h2>
+        <p class="muted">Choisissez les moments qui vous conviennent. Les notifications dépendent des autorisations et du navigateur.</p>
+        <label class="reminder-line"><input id="reminderMorningOn" type="checkbox"> Lecture ou prière du matin <input id="reminderMorningTime" type="time" value="08:00"></label>
+        <label class="reminder-line"><input id="reminderNoonOn" type="checkbox"> Verset du jour <input id="reminderNoonTime" type="time" value="12:00"></label>
+        <label class="reminder-line"><input id="reminderEveningOn" type="checkbox"> Temps de réflexion <input id="reminderEveningTime" type="time" value="21:00"></label>
+        <button id="saveReminders" class="primary-btn" type="button">Enregistrer mes rappels</button>
+      </div>
+
+      <p class="source-note" id="sourceNote">
+        Texte biblique : domaine public. API de lecture : Midvash.
+        VERBUM est un projet indépendant et non affilié à une institution religieuse.
+      </p>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home">
+      <span>⌂</span><small id="navHome">Accueil</small>
+    </button>
+
+    <button class="nav-item" data-tab="bible">
+      <span>▤</span><small id="navBible">Bible</small>
+    </button>
+
+    <button class="nav-item" data-tab="themes">
+      <span>✧</span><small id="navThemes">Thèmes</small>
+    </button>
+
+    <button class="nav-item" data-tab="favorites">
+      <span>♡</span><small id="navFavorites">Favoris</small>
+    </button>
+
+    <button class="nav-item" data-tab="settings">
+      <span>☼</span><small id="navSettings">Plus</small>
+    </button>
+  </nav>
+
+</div>
+
+<div id="onboarding" class="onboarding-overlay" hidden>
+  <form id="onboardingForm" class="onboarding-panel">
+    <span class="brand-mark">✦</span>
+    <p class="eyebrow">BIENVENUE DANS VERBUM</p>
+    <h2>Faisons connaissance.</h2>
+    <p class="muted">Quelques réponses facultatives pour adapter votre expérience. Vous pourrez tout modifier plus tard.</p>
+    <label for="profileName">Comment souhaitez-vous être appelé(e) ?</label>
+    <input id="profileName" maxlength="40" placeholder="Votre prénom (facultatif)">
+    <label for="faithStatus">Où en êtes-vous dans votre cheminement ?</label>
+    <select id="faithStatus">
+      <option value="practicing">Chrétien(ne) pratiquant(e)</option>
+      <option value="nonpracticing">Chrétien(ne) non pratiquant(e)</option>
+      <option value="returning">Je souhaite retrouver ou approfondir ma foi</option>
+      <option value="discovering">Je découvre le christianisme</option>
+      <option value="curious">Je suis curieux(se) et souhaite apprendre</option>
+      <option value="questioning">Je suis en questionnement</option>
+      <option value="prefer">Je préfère ne pas répondre</option>
+    </select>
+    <label for="faithTradition">Quelle tradition chrétienne vous correspond ?</label>
+    <select id="faithTradition">
+      <option value="unsure">Je ne sais pas encore / je découvre</option>
+      <option value="catholic">Catholique romain</option>
+      <option value="eastern_orthodox">Orthodoxe byzantin (grec, russe, serbe, roumain…)</option>
+      <option value="oriental_orthodox">Orthodoxe oriental (copte, arménien, syriaque, éthiopien…)</option>
+      <option value="protestant">Protestant (tradition générale)</option>
+      <option value="lutheran">Luthérien</option>
+      <option value="reformed">Réformé / calviniste</option>
+      <option value="baptist">Baptiste</option>
+      <option value="methodist">Méthodiste</option>
+      <option value="anglican">Anglican / épiscopalien</option>
+      <option value="evangelical">Évangélique</option>
+      <option value="pentecostal">Pentecôtiste / charismatique</option>
+      <option value="adventist">Adventiste du septième jour</option>
+      <option value="coptic_catholic">Catholique oriental (maronite, melkite, copte catholique…)</option>
+      <option value="non_denominational">Chrétien sans dénomination précise</option>
+      <option value="other">Autre tradition</option>
+      <option value="none">Je préfère ne pas répondre</option>
+    </select>
+    <label for="faithLevel">Quel niveau d'explications préférez-vous ?</label>
+    <select id="faithLevel">
+      <option value="beginner">Débutant : explications simples</option>
+      <option value="intermediate">Intermédiaire : contexte et approfondissement</option>
+      <option value="advanced">Approfondi : études détaillées</option>
+    </select>
+    <fieldset>
+      <legend>Que souhaitez-vous découvrir ? (plusieurs choix possibles)</legend>
+      <label class="check-line"><input type="checkbox" name="goals" value="know_jesus"> Connaître Jésus et sa vie</label>
+      <label class="check-line"><input type="checkbox" name="goals" value="understand_bible"> Comprendre la Bible</label>
+      <label class="check-line"><input type="checkbox" name="goals" value="prayer"> Apprendre à prier</label>
+      <label class="check-line"><input type="checkbox" name="goals" value="faith"> Renforcer ou retrouver ma foi</label>
+      <label class="check-line"><input type="checkbox" name="goals" value="peace"> Trouver du réconfort et de la paix</label>
+      <label class="check-line"><input type="checkbox" name="goals" value="history"> Histoire du christianisme et traditions</label>
+      <label class="check-line"><input type="checkbox" name="goals" value="questions"> Trouver des réponses à mes questions</label>
+    </fieldset>
+    <div class="onboarding-actions">
+      <button type="submit" class="primary-btn">Enregistrer et commencer</button>
+      <button type="button" id="skipOnboarding" class="text-btn">Passer pour le moment</button>
+    </div>
+    <small class="muted">Vos réponses restent enregistrées sur cet appareil. Elles ne servent pas à vous juger.</small>
+  </form>
+</div>
+
+<div id="languageWelcome" class="language-welcome" hidden>
+  <div class="language-panel">
+    <span class="brand-mark">✦</span>
+    <p class="eyebrow">WELCOME TO VERBUM</p>
+    <h2>Choisissez votre langue</h2>
+    <p>You can change it anytime.</p>
+
+    <div class="language-options">
+      <button data-language="fr">🇫🇷 Français</button>
+      <button data-language="en">🇬🇧 English</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
